@@ -26,5 +26,9 @@ jobs:
           node-version: "22"
       - name: Validar JavaScript inline dos HTML
         run: python scripts/validate_inline_js.py
-      - name: Validar sintaxe do Service Worker
-        run: node --check service-worker.js
+      - name: Validar sintaxe dos Service Workers
+        run: |
+          node --check sw.js
+          node --check service-worker.js
+      - name: Validar manifesto PWA
+        run: python -c "import json; json.load(open('manifest.webmanifest', encoding='utf-8'))"
